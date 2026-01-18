@@ -1,0 +1,128 @@
+.category-section {
+  padding: 25px 15px;
+  background-color: #fff;
+}
+
+.menu-title {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  margin-bottom: 30px;
+  color: #333;
+  word-break: break-word;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.category-card {
+  position: relative;
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  active: translateY(-2px);
+}
+
+.category-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+}
+
+.category-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+.category-title {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  color: white;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  z-index: 3;
+  margin: 0;
+  word-break: break-word;
+}
+
+@media (max-width: 768px) {
+  .category-section {
+    padding: 20px 12px;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+
+  .menu-title {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .category-card {
+    height: 180px;
+  }
+
+  .category-title {
+    font-size: 16px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .category-section {
+    padding: 15px 10px;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .menu-title {
+    font-size: 26px;
+    margin-bottom: 15px;
+  }
+
+  .category-card {
+    height: 150px;
+  }
+
+  .category-card::before {
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  .category-title {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
